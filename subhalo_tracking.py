@@ -181,7 +181,7 @@ class MassProfile(object):
 
             ok = (own[i] == 0) & (valid[i])
             n, _, = np.histogram(r[ok], bins=r_edges)
-            dm_hist += n*param["mp"]
+            dm_hist += n*param["mp"]/param["h100"]
             dm_hist[0] += np.sum(r < r_low)
 
         dlog_r = np.log10(r_edges[1]) - np.log10(r_edges[0])
